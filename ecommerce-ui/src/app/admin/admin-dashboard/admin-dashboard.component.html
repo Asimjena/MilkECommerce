@@ -1,0 +1,55 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <div class="row">
+
+    <div class="col-md-3">
+      <div class="card bg-primary text-white p-3">
+        <h5>Total Products</h5>
+        <h2>{{ totalProducts }}</h2>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-success text-white p-3">
+        <h5>Total Orders</h5>
+        <h2>{{ totalOrders }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card bg-warning text-dark p-3">
+        <h5>Total Users</h5>
+        <h2>{{ totalUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card bg-danger text-white p-3">
+        <h5>Total Revenue</h5>
+        <h2>₹{{ totalRevenue }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt-5">
+
+    <a routerLink="/products"
+       class="btn btn-primary me-2">
+       Manage Products
+    </a>
+
+    <a routerLink="/admin-orders"
+       class="btn btn-success me-2">
+       Manage Orders
+    </a>
+
+    <a routerLink="/admin-users"
+       class="btn btn-warning">
+       Manage Users
+    </a>
+
+  </div>
+
+</div>

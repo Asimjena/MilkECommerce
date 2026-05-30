@@ -1,0 +1,64 @@
+/* PAGE TITLE */
+h2 {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* TABLE */
+table {
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+/* TABLE HEADER */
+thead {
+  font-size: 15px;
+}
+
+/* TABLE ROW HOVER */
+.table-hover tbody tr:hover {
+  background-color: #f5f9ff;
+  transition: 0.3s;
+}
+
+/* TABLE CELLS */
+td, th {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* STATUS DROPDOWN */
+select.form-select {
+  min-width: 140px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* SAVE BUTTON */
+.btn-success {
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-weight: 500;
+}
+
+/* CARD SHADOW EFFECT */
+.table-responsive {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+
+  table {
+    font-size: 13px;
+  }
+
+  .btn-success {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+}

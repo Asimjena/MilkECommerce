@@ -1,0 +1,159 @@
+<div class="container mt-4">
+
+  <h2 class="text-center text-primary mb-4">
+
+    📦 Admin Order Management
+
+  </h2>
+
+  <!-- NO ORDERS -->
+  <div *ngIf="orders.length === 0"
+       class="text-center mt-5">
+
+    <h4 class="text-danger">
+
+      No Orders Found
+
+    </h4>
+
+  </div>
+
+  <!-- ORDER TABLE -->
+  <div class="table-responsive"
+       *ngIf="orders.length > 0">
+
+    <table class="table table-bordered table-hover shadow">
+
+      <thead class="table-dark">
+
+        <tr>
+
+          <th>Order ID</th>
+
+          <th>Customer</th>
+
+          <th>Mobile</th>
+
+          <th>City</th>
+
+          <th>Total</th>
+
+          <th>Order Date</th>
+
+          <th>Status</th>
+
+          <th>Update</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let order of orders">
+
+          <td>
+
+            {{order.orderId}}
+
+          </td>
+
+          <td>
+
+            {{order.name}}
+
+          </td>
+
+          <td>
+
+            {{order.mobile}}
+
+          </td>
+
+          <td>
+
+            {{order.city}}
+
+          </td>
+
+          <td class="text-success fw-bold">
+
+            ₹ {{order.totalAmount}}
+
+          </td>
+
+          <td>
+
+            <div>
+
+              {{order.orderDate | date:'dd MMM yyyy'}}
+
+            </div>
+
+            <small class="text-muted">
+
+              {{order.orderDate | date:'hh:mm a'}}
+
+            </small>
+
+          </td>
+
+          <td>
+
+            <select class="form-select"
+                    [(ngModel)]="order.orderStatus">
+
+              <option value="Pending">
+
+                Pending
+
+              </option>
+
+              <option value="Packed">
+
+                Packed
+
+              </option>
+
+              <option value="Shipped">
+
+                Shipped
+
+              </option>
+
+              <option value="Delivered">
+
+                Delivered
+
+              </option>
+
+              <option value="Cancelled">
+
+                Cancelled
+
+              </option>
+
+            </select>
+
+          </td>
+
+          <td>
+
+            <button class="btn btn-success btn-sm"
+                    (click)="updateStatus(order)">
+
+              Save
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

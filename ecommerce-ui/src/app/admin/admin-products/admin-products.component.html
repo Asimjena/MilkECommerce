@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <h2>Manage Products</h2>
+
+  <table class="table table-bordered mt-3">
+
+    <thead>
+
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let p of products">
+
+        <td>
+          <img
+            [src]="'https://localhost:7212/' + p.imageUrl"
+            width="70">
+        </td>
+
+        <td>{{p.productName}}</td>
+
+        <td>{{p.price}}</td>
+
+        <td>{{p.stock}}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

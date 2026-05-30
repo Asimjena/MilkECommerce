@@ -1,0 +1,103 @@
+.custom-navbar {
+
+  background: #0f172a;
+
+  padding: 14px 0;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+}
+
+.logo {
+
+  color: white;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+}
+
+.custom-link {
+
+  color: white;
+
+  margin-left: 18px;
+
+  font-weight: 500;
+
+  transition: 0.3s;
+
+}
+
+.custom-link:hover {
+
+  color: #38bdf8;
+
+}
+
+.active-link {
+
+  color: #38bdf8 !important;
+
+  font-weight: 700;
+
+}
+
+.user-box {
+
+  color: white;
+
+  font-size: 15px;
+
+}
+
+.admin-user {
+
+  background: #dc2626;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+}
+
+.normal-user {
+
+  background: #2563eb;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+}
+
+.logout-btn {
+
+  background: #ef4444;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 16px;
+
+  border-radius: 8px;
+
+  font-weight: 600;
+
+}
+
+.logout-btn:hover {
+
+  background: #dc2626;
+
+}
+
+.navbar-toggler {
+
+  background: white;
+
+}

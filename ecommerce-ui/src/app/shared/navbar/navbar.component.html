@@ -1,0 +1,149 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+
+  <div class="container">
+
+    <!-- LOGO -->
+
+    <a class="navbar-brand logo"
+       routerLink="/">
+
+      🛒 E-Commerce
+
+    </a>
+
+    <!-- MOBILE TOGGLE -->
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <!-- NAVBAR CONTENT -->
+
+    <div
+      class="collapse navbar-collapse"
+      id="navbarContent">
+
+      <div
+        class="navbar-nav ms-auto align-items-center">
+
+        <!-- ADMIN MENU -->
+
+        <ng-container *ngIf="getRole() === 'Admin'">
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/admin-dashboard"
+            routerLinkActive="active-link">
+
+            📊 Dashboard
+
+          </a>
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/products"
+            routerLinkActive="active-link">
+
+            📦 Products
+
+          </a>
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/admin-orders"
+            routerLinkActive="active-link">
+
+            🧾 Orders
+
+          </a>
+
+        </ng-container>
+
+        <!-- USER MENU -->
+
+        <ng-container *ngIf="getRole() === 'User'">
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/store"
+            routerLinkActive="active-link">
+
+            🛍 Shop
+
+          </a>
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/cart"
+            routerLinkActive="active-link">
+
+            🛒 Cart
+
+          </a>
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/checkout"
+            routerLinkActive="active-link">
+
+            💳 Checkout
+
+          </a>
+
+          <a
+            class="nav-link custom-link"
+            routerLink="/orders"
+            routerLinkActive="active-link">
+
+            📦 My Orders
+
+          </a>
+
+        </ng-container>
+
+        <!-- USER INFO -->
+
+        <div class="user-box ms-3">
+
+          <span
+            class="admin-user"
+            *ngIf="getRole() === 'Admin'">
+
+            👑 Admin:
+            <strong>{{ fullName }}</strong>
+
+          </span>
+
+          <span
+            class="normal-user"
+            *ngIf="getRole() === 'User'">
+
+            👤 {{ fullName }}
+
+          </span>
+
+        </div>
+
+        <!-- LOGOUT -->
+
+        <button
+          class="btn logout-btn ms-3"
+          (click)="logout()">
+
+          Logout
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>

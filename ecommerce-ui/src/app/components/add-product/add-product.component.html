@@ -1,0 +1,135 @@
+<div class="container mt-4">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+      <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white text-center">
+          <h4>Add Product</h4>
+        </div>
+
+        <div class="card-body">
+
+          <form (ngSubmit)="saveProduct(productForm)" #productForm="ngForm" novalidate>
+            
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text"
+                     class="form-control"
+                     [(ngModel)]="product.productName"
+                     name="productName"
+                     placeholder="Enter product name"
+                       required
+                       minlength="3"
+                     #name="ngModel">
+                <div class="text-danger"
+                      *ngIf="name.invalid && (name.touched || productForm.submitted)">
+                      Product name is required (min 3 characters)
+                </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control"
+                        [(ngModel)]="product.description"
+                        name="description"
+                        placeholder="Enter description"  
+                        required
+                        #desc="ngModel"></textarea>
+                <div class="text-danger"
+                   *ngIf="desc.invalid && (name.touched || productForm.submitted)">
+                  Description is required
+                </div>
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Price</label>
+                <input type="number"
+                       class="form-control"
+                       [(ngModel)]="product.price"
+                       name="price"
+                       placeholder="₹ Price"  required
+           min="1"
+           #price="ngModel">
+             <div class="text-danger"
+          *ngIf="price.invalid && (name.touched || productForm.submitted)">
+      Price must be greater than 0
+    </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Stock</label>
+                <input type="number"
+                       class="form-control"
+                       [(ngModel)]="product.stock"
+                       name="stock"
+                       placeholder="Stock"  required
+           min="1"
+           #stock="ngModel">
+            <div class="text-danger"
+          *ngIf="stock.invalid && (name.touched || productForm.submitted)">
+      Stock must be greater than 0
+    </div>
+              </div>
+
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <select class="form-select"
+          [(ngModel)]="product.categoryId"
+          name="categoryId">
+
+    <option value="">-- Select Category --</option>
+
+    <option [value]="1">Milk Products</option>
+    <option [value]="2">Ice Cream</option>
+    <option [value]="3">Beverages</option>
+
+  </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Product Image</label>
+               <!-- Upload Box -->
+   <input type="file"
+         class="form-control"
+         accept="image/*"
+         (change)="onFileSelected($event)">
+            </div>
+<div *ngIf="imagePreview" class="mt-3">
+
+  <img [src]="imagePreview"
+       width="150"
+       class="rounded shadow border">
+
+</div>
+            <div class="d-grid gap-2">
+
+              <button type="submit" class="btn btn-success">
+                Save Product
+              </button>
+
+              <button type="button"
+                      class="btn btn-secondary"
+                      routerLink="/products">
+                Back to List
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

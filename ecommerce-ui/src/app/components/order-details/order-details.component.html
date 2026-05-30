@@ -1,0 +1,151 @@
+<div class="container mt-4">
+
+  <!-- LOADING -->
+  <div *ngIf="loading"
+       class="text-center">
+
+    <h3 class="text-primary">
+
+      Loading Order Details...
+
+    </h3>
+
+  </div>
+
+  <!-- ORDER DETAILS -->
+  <div *ngIf="!loading && order"
+       class="card shadow p-4">
+
+    <h2 class="text-primary mb-4">
+
+      📦 Order Details
+
+    </h2>
+
+    <div class="row">
+
+      <div class="col-md-6">
+
+        <p>
+          <strong>Order ID:</strong>
+          {{order.orderId}}
+        </p>
+
+        <p>
+          <strong>Customer:</strong>
+          {{order.name}}
+        </p>
+
+        <p>
+          <strong>Mobile:</strong>
+          {{order.mobile}}
+        </p>
+
+        <p>
+          <strong>City:</strong>
+          {{order.city}}
+        </p>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <p>
+          <strong>Pincode:</strong>
+          {{order.pincode}}
+        </p>
+
+        <p>
+          <strong>Address:</strong>
+          {{order.fullAddress}}
+        </p>
+
+        <p>
+          <strong>Total Amount:</strong>
+
+          <span class="text-success fw-bold">
+
+            ₹ {{order.totalAmount}}
+
+          </span>
+
+        </p>
+
+        <p>
+          <strong>Order Date:</strong>
+          {{order.orderDate | date:'medium'}}
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- STATUS -->
+ <h5>
+
+  Status:
+
+  <span class="badge"
+        [ngClass]="{
+          'bg-warning': order.orderStatus === 'Pending',
+          'bg-info': order.orderStatus === 'Packed',
+          'bg-primary': order.orderStatus === 'Shipped',
+          'bg-success': order.orderStatus === 'Delivered',
+          'bg-danger': order.orderStatus === 'Cancelled'
+        }">
+
+    {{order.orderStatus}}
+
+  </span>
+
+</h5>
+
+    <!-- ORDER ITEMS -->
+    <h4 class="mt-4 mb-3">
+
+      🛒 Ordered Products
+
+    </h4>
+
+    <table class="table table-bordered">
+
+      <thead class="table-dark">
+
+        <tr>
+
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of order.orderItems">
+
+          <td>{{item.productName}}</td>
+
+          <td>₹ {{item.price}}</td>
+
+          <td>{{item.quantity}}</td>
+
+          <td class="text-success fw-bold">
+
+            ₹ {{item.price * item.quantity}}
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
