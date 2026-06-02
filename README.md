@@ -40,3 +40,29 @@ This is a full-stack eCommerce application built using:
 cd ecommerce-ui
 npm install
 ng serve
+
+# E-Commerce Application
+
+## Login Page
+
+![Login](Screenshots/login.png)
+
+## Product Store
+
+![Products](Screenshots/products.png)
+
+## Shopping Cart
+
+![Cart](Screenshots/cart.png)
+
+## Checkout
+
+![Checkout](Screenshots/checkout.png)
+
+## Payment
+
+![Payment](Screenshots/payment.png)
+
+## Order History
+
+![Order History](Screenshots/order-history.png)
